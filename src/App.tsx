@@ -6,15 +6,15 @@ import RecipeDetailPage from "./pages/RecipeDetailPage";
 
 function App() {
 	return (
-		<>
-			<h1>Recipe Discovery App</h1>
+		<div className="max-w-[85rem] mx-auto  p-4 justify-center item-center">
+			<h1 className="text-2xl p-4 font-bold">Recipe Discovery App</h1>
 
 			<Routes>
 				<Route path="/" element={<HomePage />} />
 				<Route path="/category/:categoryName" element={<CategoryPage />} />
 				<Route path="/recipe/:idMeal" element={<RecipeDetailPage />} />
 			</Routes>
-		</>
+		</div>
 	);
 }
 

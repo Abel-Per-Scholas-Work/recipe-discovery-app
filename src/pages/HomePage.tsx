@@ -22,23 +22,29 @@ function HomePage() {
 		fetchCategories();
 	}, []);
 
+	if (!categories) return <h2>Loading recipe...</h2>;
 	return (
-		<main>
+		<main className="w-full">
 			<h2>Home page</h2>
+			<div className="flex flex-col md:flex-row flex-wrap justify-evenly gap-y-8">
+				{categories &&
+					categories.map((category) => (
+						<div className="w-full md:w-1/3 flex flex-col gap-y-4">
+							<Link
+								to={`/category/${category.strCategory}`}
+								key={category.idCategory}>
+								<img
+									src={category.strCategoryThumb}
+									alt={`Image of ${category.strCategory} category`}
+								/>
 
-			{categories &&
-				categories.map((category) => (
-					<Link
-						to={`/category/${category.strCategory}`}
-						key={category.idCategory}>
-						<img
-							src={category.strCategoryThumb}
-							alt={`Image of ${category.strCategory} category`}
-						/>
-
-						<h3>{category.strCategory}</h3>
-					</Link>
-				))}
+								<h3 className="font-semibold underline">
+									{category.strCategory}
+								</h3>
+							</Link>
+						</div>
+					))}
+			</div>
 		</main>
 	);
 }
