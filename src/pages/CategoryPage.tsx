@@ -23,20 +23,24 @@ function CategoryPage() {
 		fetchRecipes();
 	}, [categoryName]);
 
+	if (!recipes) return <h2>Loading recipe...</h2>;
 	return (
 		<main>
 			<h2>Category page</h2>
-
-			{recipes &&
-				recipes.map((recipe) => (
-					<Link key={recipe.idMeal} to={`/recipe/${recipe.idMeal}`}>
-						<h3>{recipe.strMeal}</h3>
-						<img
-							src={recipe.strMealThumb}
-							alt={`Recipe image for ${recipe.strMeal}`}
-						/>
-					</Link>
-				))}
+			<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+				{recipes &&
+					recipes.map((recipe) => (
+						<div className="">
+							<Link key={recipe.idMeal} to={`/recipe/${recipe.idMeal}`}>
+								<img
+									src={recipe.strMealThumb}
+									alt={`Recipe image for ${recipe.strMeal}`}
+								/>
+								<h3 className="font-bold underline py-4">{recipe.strMeal}</h3>
+							</Link>
+						</div>
+					))}
+			</div>
 		</main>
 	);
 }
