@@ -4,11 +4,13 @@ import HomePage from "./pages/HomePage";
 import CategoryPage from "./pages/CategoryPage";
 import RecipeDetailPage from "./pages/RecipeDetailPage";
 import FavoritesPage from "./pages/FavoritesPage";
+import NavBar from "./components/NavBar";
 
 function App() {
 	return (
 		<div className="max-w-[85rem] mx-auto  p-4 justify-center item-center">
 			<h1 className="text-2xl p-4 font-bold">Recipe Discovery App</h1>
+			<NavBar />
 
 			<Routes>
 				<Route path="/" element={<HomePage />} />
