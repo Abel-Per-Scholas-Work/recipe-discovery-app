@@ -5,7 +5,8 @@ function SearchResultPage() {
 	//get query fromt he URl
 	const [searchParams, setSearchParams] = useSearchParams();
 
-	const query = searchParams.get("q");
+	const query = searchParams.get("query");
+	console.log("this is a query", query);
 
 	const [recipes, setRecipes] = useState(null);
 
@@ -24,7 +25,7 @@ function SearchResultPage() {
 		};
 
 		fetchRecipes();
-	}, [categoryName]);
+	}, [query]);
 
 	if (!recipes) return <h2>Loading recipe...</h2>;
 	return (

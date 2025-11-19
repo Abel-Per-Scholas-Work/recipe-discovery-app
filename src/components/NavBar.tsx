@@ -1,12 +1,19 @@
 import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 
 export default function NavBar() {
 	const [searchValue, setSearchValue] = useState("");
 
+	const navigate = useNavigate();
+
 	const onSubmitHandle = (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
-		console.log(searchValue);
+		if (!searchValue) {
+			console.log("Please term search term");
+			return;
+		}
+
+		navigate(`/search?query=${searchValue}`);
 	};
 
 	return (
