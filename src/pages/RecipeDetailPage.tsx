@@ -27,33 +27,41 @@ function RecipeDetailPage() {
 
 	if (!recipe) return <h2>Loading recipe...</h2>;
 	return (
-		<>
-			<h2>{recipe.strMeal}</h2>
-			<img src={recipe.strMealThumb} alt={recipe.strMeal} />
-			<h3>Ingredients</h3>
-			{Object.keys(recipe)
-				.filter((key) => key.startsWith("strIngredient") && recipe[key])
-				.map((key, index) => {
-					console.log(recipe[`strMeasure${index}`]);
-					const ingredient = recipe[key];
-					const measure = recipe[`strMeasure${index + 1}`];
-					return (
-						<li>
-							{ingredient}-{measure}
-						</li>
-					);
-				})}
-			<p>{recipe.strInstructions}</p>
-			{!isFavorite(recipe.idMeal) ? (
-				<button onClick={() => addFavorite(recipe.idMeal)}>
-					Add to Favorites
-				</button>
-			) : (
-				<button onClick={() => removeFavorite(recipe.idMeal)}>
-					Remove to Favorites
-				</button>
-			)}
-		</>
+		<main className="flex flex-col md:flex-row gap-x-4 items-center">
+			<div className="w-1/2">
+				<img src={recipe.strMealThumb} alt={recipe.strMeal} />
+			</div>
+			<div className="w-1/2 text-left flex flex-col gap-y-5">
+				<h2 className="text-3xl font-bold ">{recipe.strMeal}</h2>
+				<h3 className="font-semibold ">Ingredients</h3>
+				<ul className="list-disc ml-3">
+					{Object.keys(recipe)
+						.filter((key) => key.startsWith("strIngredient") && recipe[key])
+						.map((key, index) => {
+							console.log(recipe[`strMeasure${index}`]);
+							const ingredient = recipe[key];
+							const measure = recipe[`strMeasure${index + 1}`];
+							return (
+								<li>
+									{ingredient}-{measure}
+								</li>
+							);
+						})}
+				</ul>
+				<p>{recipe.strInstructions}</p>
+				<div>
+					{!isFavorite(recipe.idMeal) ? (
+						<button onClick={() => addFavorite(recipe.idMeal)}>
+							Add to Favorites
+						</button>
+					) : (
+						<button onClick={() => removeFavorite(recipe.idMeal)}>
+							Remove to Favorites
+						</button>
+					)}
+				</div>
+			</div>
+		</main>
 	);
 }
 
