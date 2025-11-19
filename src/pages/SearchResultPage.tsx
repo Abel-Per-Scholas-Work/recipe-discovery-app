@@ -27,7 +27,7 @@ function SearchResultPage() {
 		fetchRecipes();
 	}, [query]);
 
-	if (!recipes) return <h2>Loading recipe...</h2>;
+	if (!recipes) return <h2>No "{query}"" recipe found...</h2>;
 	return (
 		<main>
 			<div className="grid grid-cols-1 md:grid-cols-3 gap-4">

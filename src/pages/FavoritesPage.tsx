@@ -24,7 +24,7 @@ function CategoryPage() {
 		favorites.map((item) => fetchRecipes(item));
 	}, [favorites]);
 
-	if (!recipes) return <h2>Loading recipe...</h2>;
+	if (!recipes) return <h2 className="text-xl">Browse and add some....</h2>;
 	return (
 		<main>
 			<div className="grid grid-cols-1 md:grid-cols-3 gap-4">

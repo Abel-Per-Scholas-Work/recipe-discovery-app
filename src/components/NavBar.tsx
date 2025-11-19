@@ -13,7 +13,7 @@ export default function NavBar() {
 			return;
 		}
 
-		navigate(`/search?query=${searchValue}`);
+		navigate(`/search?query=${searchValue.toLocaleLowerCase()}`);
 	};
 
 	return (
@@ -49,6 +49,7 @@ export default function NavBar() {
 						className="border-1 p-2 border-white rounded-sm"
 						value={searchValue}
 						onChange={(e) => setSearchValue(e.target.value)}
+						onBlur={() => setSearchValue("")}
 					/>
 				</form>
 			</div>
