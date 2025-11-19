@@ -8,7 +8,7 @@ import NavBar from "./components/NavBar";
 
 function App() {
 	return (
-		<div className="max-w-[85rem] mx-auto  p-4 justify-center item-center">
+		<div className="max-w-[85rem] mx-auto p-4 py-8 justify-center item-center">
 			<h1 className="text-2xl p-4 font-bold">Recipe Discovery App</h1>
 			<NavBar />
 

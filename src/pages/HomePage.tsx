@@ -25,7 +25,6 @@ function HomePage() {
 	if (!categories) return <h2>Loading recipe...</h2>;
 	return (
 		<main className="w-full">
-			<h2>Home page</h2>
 			<div className="flex flex-col md:flex-row flex-wrap justify-evenly gap-y-8">
 				{categories &&
 					categories.map((category) => (

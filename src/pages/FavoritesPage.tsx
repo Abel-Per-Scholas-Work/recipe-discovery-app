@@ -27,7 +27,6 @@ function CategoryPage() {
 	if (!recipes) return <h2>Loading recipe...</h2>;
 	return (
 		<main>
-			<h2>Category page</h2>
 			<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
 				{recipes &&
 					recipes.map((recipe) => (
