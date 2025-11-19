@@ -4,6 +4,7 @@ export const FavoriteContext = createContext();
 
 export function FavoriteProvider({ children }) {
 	const [favorites, setFavorites] = useState([]);
+
 	//add a favorite
 	function addFavorite(recipe) {
 		setFavorites((prev) => [...prev, recipe]);
@@ -11,8 +12,7 @@ export function FavoriteProvider({ children }) {
 	}
 	// //remove a favorite
 	function removeFavorite(recipeId) {
-		const updateFavorites = favorites.filter((fav) => fav.id !== recipeId);
-
+		const updateFavorites = favorites.filter((fav) => fav !== recipeId);
 		setFavorites(updateFavorites);
 	}
 	// //is it a favorite

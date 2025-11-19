@@ -7,6 +7,11 @@ function RecipeDetailPage() {
 		useContext(FavoriteContext);
 	const { idMeal } = useParams();
 	const [recipe, setRecipe] = useState(null);
+	const [isFav, setIsFav] = useState(false);
+
+	useEffect(() => {
+		setIsFav(isFavorite(recipe?.idMeal));
+	}, [recipe?.idMeal, isFavorite]);
 
 	useEffect(() => {
 		const fetchRecipe = async () => {
@@ -50,7 +55,7 @@ function RecipeDetailPage() {
 				</ul>
 				<p>{recipe.strInstructions}</p>
 				<div>
-					{!isFavorite(recipe.idMeal) ? (
+					{!isFav ? (
 						<button onClick={() => addFavorite(recipe.idMeal)}>
 							Add to Favorites
 						</button>
