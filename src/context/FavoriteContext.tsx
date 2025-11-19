@@ -1,9 +1,10 @@
 import { createContext, useState } from "react";
+import useLocalStorage from "../hooks/useLocalStorage";
 
 export const FavoriteContext = createContext();
 
 export function FavoriteProvider({ children }) {
-	const [favorites, setFavorites] = useState([53133, 53071, 52904]);
+	const [favorites, setFavorites] = useLocalStorage("favs", []);
 
 	//add a favorite
 	function addFavorite(recipe) {
