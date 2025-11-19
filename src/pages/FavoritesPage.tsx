@@ -1,46 +1,43 @@
-import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { useParams, Link } from "react-router-dom";
+import { useState, useEffect, useContext } from "react";
+import { FavoriteContext } from "../context/FavoriteContext";
 
-function FavoritesPage() {
-	const [categories, setCategories] = useState(null);
+function CategoryPage() {
+	const { favorites } = useContext(FavoriteContext);
+
+	const [recipes, setRecipes] = useState([]);
 
 	useEffect(() => {
-		const fetchCategories = async () => {
+		const fetchRecipes = async (id) => {
 			try {
 				const response = await fetch(
-					"https://www.themealdb.com/api/json/v1/1/categories.php"
+					`https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`
 				);
 				const data = await response.json();
 				console.log(data);
-
-				setCategories(data.categories);
+				setRecipes((prev) => [...prev, data.meals[0]]);
 			} catch (error) {
 				console.error(error.message);
 			}
 		};
 
-		fetchCategories();
-	}, []);
+		favorites.map((item) => fetchRecipes(item));
+	}, [favorites]);
 
-	if (!categories) return <h2>Loading recipe...</h2>;
+	if (!recipes) return <h2>Loading recipe...</h2>;
 	return (
-		<main className="w-full">
-			<h2>Home page</h2>
-			<div className="flex flex-col md:flex-row flex-wrap justify-evenly gap-y-8">
-				{categories &&
-					categories.map((category) => (
-						<div className="w-full md:w-1/3 flex flex-col gap-y-4">
-							<Link
-								to={`/category/${category.strCategory}`}
-								key={category.idCategory}>
+		<main>
+			<h2>Category page</h2>
+			<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+				{recipes &&
+					recipes.map((recipe) => (
+						<div className="">
+							<Link key={recipe.idMeal} to={`/recipe/${recipe.idMeal}`}>
 								<img
-									src={category.strCategoryThumb}
-									alt={`Image of ${category.strCategory} category`}
+									src={recipe.strMealThumb}
+									alt={`Recipe image for ${recipe.strMeal}`}
 								/>
-
-								<h3 className="font-semibold underline">
-									{category.strCategory}
-								</h3>
+								<h3 className="font-bold underline py-4">{recipe.strMeal}</h3>
 							</Link>
 						</div>
 					))}
@@ -49,4 +46,4 @@ function FavoritesPage() {
 	);
 }
 
-export default FavoritesPage;
+export default CategoryPage;

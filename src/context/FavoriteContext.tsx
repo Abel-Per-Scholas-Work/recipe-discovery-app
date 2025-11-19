@@ -3,7 +3,7 @@ import { createContext, useState } from "react";
 export const FavoriteContext = createContext();
 
 export function FavoriteProvider({ children }) {
-	const [favorites, setFavorites] = useState([]);
+	const [favorites, setFavorites] = useState([53133, 53071, 52904]);
 
 	//add a favorite
 	function addFavorite(recipe) {
